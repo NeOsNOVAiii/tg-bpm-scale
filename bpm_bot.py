@@ -97,9 +97,19 @@ async def handle_audio(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 def main():
     app = ApplicationBuilder().token(BOT_TOKEN).build()
+    
+    # Хендлер команды /start
     app.add_handler(CommandHandler("start", start))
-    app.add_handler(MessageHandler(filters.AUDIO | filters.VOICE | filters.Document.ALL, handle_audio))
+    
+    # Хендлер для аудио, голосовых и документов
+    app.add_handler(MessageHandler(
+        filters.AUDIO | filters.VOICE | filters.Document.ALL, 
+        handle_audio
+    ))
+
     print("✅ Бот запущен. Ждёт сообщения...")
+    
+    # Запуск бота в режиме polling
     app.run_polling()
 
 if __name__ == "__main__":
